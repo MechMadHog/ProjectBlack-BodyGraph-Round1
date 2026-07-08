@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectBlack • BodyGraph • Round 1</title>
+    <meta name="description"
+          content="A D3.js recreation of my BodySlims Round 1 weight-loss dashboard.">
+    <meta name="author" content="Mike MacDonagh">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="stats">
+            <div class="stat">
+                <span>START</span>
+                <strong id="startWeight"></strong>
+            </div>
+            <div class="stat">
+                <span>CURRENT</span>
+                <strong id="currentWeight"></strong>
+            </div>
+            <div class="stat">
+                <span>GOAL</span>
+                <strong id="goalWeight"></strong>
+            </div>
+        </div>
+        <div class="chart-card">
+            <svg id="weightChart"></svg>
+        </div>
+        <div class="weighins">
+            <h2>Weigh Ins</h2>
+            <div id="weighinList"></div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
