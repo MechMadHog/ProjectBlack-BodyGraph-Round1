@@ -15,7 +15,16 @@ const data = [
 ];
 
 const parseDate = d3.timeParse("%Y-%m-%d");
-data.forEach(d => d.parsedDate = parseDate(d.date));
+
+data.forEach(d => {
+  d.parsedDate = parseDate(d.date);
+});
+
+const startWeightValue = data[0].weight;
+
+const tooltip = d3.select("body")
+  .append("div")
+  .attr("class", "tooltip");
 
 document.getElementById("startWeight").textContent = `${data[0].weight.toFixed(2)} lbs`;
 document.getElementById("currentWeight").textContent = `${data[data.length - 1].weight.toFixed(2)} lbs`;
@@ -81,7 +90,37 @@ svg.selectAll(".dot")
   .attr("class", "dot")
   .attr("cx", d => x(d.parsedDate))
   .attr("cy", d => y(d.weight))
-  .attr("r", 6);
+  .attr("r", 6)
+  .on("mouseenter", function (event, d) {
+    const totalChange = d.weight - startWeightValue;
+    const changePrefix = totalChange <= 0 ? "-" : "+";
+
+    d3.select(this)
+      .transition()
+      .duration(120)
+      .attr("r", 8);
+
+    tooltip
+      .style("opacity", 1)
+      .html(`
+        <strong>${d.label}</strong><br>
+        ${d.weight.toFixed(2)} lbs<br>
+        ${changePrefix}${Math.abs(totalChange).toFixed(2)} lbs total
+      `);
+  })
+  .on("mousemove", function (event) {
+    tooltip
+      .style("left", `${event.clientX}px`)
+      .style("top", `${event.clientY - 14}px`);
+  })
+  .on("mouseleave", function () {
+    d3.select(this)
+      .transition()
+      .duration(120)
+      .attr("r", 6);
+
+    tooltip.style("opacity", 0);
+  });
 
 const list = d3.select("#weighinList");
 
