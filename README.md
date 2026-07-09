@@ -92,9 +92,8 @@ It was building habits that I can continue long after the programme finished.
 
 - HTML5
 - CSS3
-- JavaScript (ES6)
-- D3.js v7
-- SVG
+- JavaScript
+- D3.js
 
 ---
 

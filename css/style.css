@@ -144,3 +144,36 @@ body {
     align-items: flex-start;
   }
 }
+
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+
+  background: #11131a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.4;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -120%);
+  transition: opacity 0.15s ease;
+}
+
+.tooltip strong {
+  color: var(--accent);
+}
+
+.dot {
+  cursor: pointer;
+}
+
+.dot:hover {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
